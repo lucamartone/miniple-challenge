@@ -6,9 +6,9 @@ from model import MiniPLE, MiniPLEConfig
 class BigramTest(unittest.TestCase):
     def test_exact_parameter_count(self):
         with torch.device("meta"):
-            model = MiniPLE(MiniPLEConfig(d_ff=3584, bigram_buckets=16384))
+            model = MiniPLE(MiniPLEConfig(d_ff=3488, bigram_buckets=16384))
             control = MiniPLE(MiniPLEConfig(d_ff=3584))
-        self.assertEqual(model.num_parameters(), 160472209)
+        self.assertEqual(model.num_parameters(), 158260369)
         self.assertEqual(control.num_parameters(), 158292496)
 
     def test_causality_chunk_boundary_and_gradients(self):
