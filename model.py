@@ -35,6 +35,7 @@ class MiniPLEConfig:
     n_layers: int = 18
     d_model: int = 640
     d_ff: int = 3_072
+    d_ff_per_layer: Optional[list[int]] = None
 
     n_heads: int = 8
     n_kv_heads: int = 2
@@ -84,6 +85,9 @@ class MiniPLEConfig:
                      "ple_dim", "ce_chunk_size"):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive")
+        if self.d_ff_per_layer is not None:
+            if len(self.d_ff_per_layer) != self.n_layers or any(type(w) is not int or w <= 0 for w in self.d_ff_per_layer):
+                raise ValueError("d_ff_per_layer must contain one positive integer per layer")
         if self.n_heads * self.head_dim > self.d_model:
             raise ValueError("attention inner width must not exceed d_model in this repo")
         if self.n_heads % self.n_kv_heads != 0:
@@ -223,11 +227,12 @@ class GQAAttention(nn.Module):
 
 
 class ReLU2MLP(nn.Module):
-    def __init__(self, cfg: MiniPLEConfig):
+    def __init__(self, cfg: MiniPLEConfig, d_ff: Optional[int] = None):
         super().__init__()
         self.norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
-        self.fc1 = nn.Linear(cfg.d_model, cfg.d_ff, bias=False)
-        self.fc2 = nn.Linear(cfg.d_ff, cfg.d_model, bias=False)
+        width = cfg.d_ff if d_ff is None else d_ff
+        self.fc1 = nn.Linear(cfg.d_model, width, bias=False)
+        self.fc2 = nn.Linear(width, cfg.d_model, bias=False)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         h = self.fc1(self.norm(x))
@@ -253,10 +258,10 @@ class PLEInjection(nn.Module):
 
 
 class MiniPLEBlock(nn.Module):
-    def __init__(self, cfg: MiniPLEConfig, is_local: bool):
+    def __init__(self, cfg: MiniPLEConfig, is_local: bool, d_ff: Optional[int] = None):
         super().__init__()
         self.attn = GQAAttention(cfg, is_local=is_local)
-        self.mlp = ReLU2MLP(cfg)
+        self.mlp = ReLU2MLP(cfg, d_ff)
         self.ple = PLEInjection(cfg)
 
     def forward(
@@ -300,8 +305,9 @@ class MiniPLE(nn.Module):
 
         self.blocks = nn.ModuleList(
             [
-                MiniPLEBlock(cfg, is_local=(kind == "L"))
-                for kind in cfg.attention_pattern
+                MiniPLEBlock(cfg, is_local=(kind == "L"),
+                             d_ff=None if cfg.d_ff_per_layer is None else cfg.d_ff_per_layer[index])
+                for index, kind in enumerate(cfg.attention_pattern)
             ]
         )
         self.final_norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
