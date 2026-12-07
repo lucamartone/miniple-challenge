@@ -523,13 +523,13 @@ def main():
         if args.mlp_pilot:
             cfg.d_ff = 3584
         if args.experiment_architecture:
-            cfg.d_ff, cfg.bigram_buckets, cfg.bigram_dim = 3488, 16384, 128
+            cfg.d_ff, cfg.bigram_buckets, cfg.bigram_dim = 3584, 16384, 128
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
     cfg.gradient_checkpointing = args.grad_checkpointing
     cfg.ce_chunk_size = args.ce_chunk_size
     raw_model = MiniPLE(cfg).to(device)
-    if args.experiment_architecture and raw_model.num_parameters() != 158260369:
+    if args.experiment_architecture and raw_model.num_parameters() != 160472209:
         raise ValueError("Unexpected experiment parameter count")
     print(f"device: {device}; autocast dtype: {dtype}")
     print(
