@@ -152,6 +152,7 @@ def parse_args():
 
     p.add_argument("--stop-at-step", type=int, default=None,
                    help="Save and stop at this absolute optimizer step")
+    p.add_argument("--experiment-architecture", choices=["gated-bigram"], default=None)
     p.add_argument("--mlp-pilot", action="store_true",
                    help="Train a fresh 3584-wide MLP through update 1000 and save latest.pt")
     p.add_argument("--stage1-tokens", type=int, default=2_100_000_000)
@@ -506,6 +507,8 @@ def main():
 
     prepared_files = meta.get("files", {})
     ckpt = None
+    if args.experiment_architecture and (args.resume is not None or args.mlp_pilot):
+        raise ValueError("Select experiment architecture only on a fresh non-legacy run")
     if args.mlp_pilot and args.resume is not None:
         raise ValueError("Resume the MLP checkpoint without --mlp-pilot")
     if args.resume is not None:
@@ -519,11 +522,15 @@ def main():
         cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
         if args.mlp_pilot:
             cfg.d_ff = 3584
+        if args.experiment_architecture:
+            cfg.d_ff, cfg.bigram_buckets, cfg.bigram_dim = 3584, 16384, 128
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
     cfg.gradient_checkpointing = args.grad_checkpointing
     cfg.ce_chunk_size = args.ce_chunk_size
     raw_model = MiniPLE(cfg).to(device)
+    if args.experiment_architecture and raw_model.num_parameters() != 160472209:
+        raise ValueError("Unexpected experiment parameter count")
     print(f"device: {device}; autocast dtype: {dtype}")
     print(
         f"trainable parameters: {raw_model.num_parameters():,} "

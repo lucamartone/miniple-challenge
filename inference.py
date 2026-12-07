@@ -42,6 +42,7 @@ class KVGenerator:
                        torch.empty(shape, device=weight.device, dtype=weight.dtype))
                       for _ in model.blocks]
         self.token = torch.zeros((batch_size, 1), device=weight.device, dtype=torch.long)
+        self.previous_token = torch.zeros_like(self.token) if model.cfg.bigram_buckets else None
         self.decode = (torch.compile(model.forward_cached, fullgraph=True, dynamic=False,
                                      mode="max-autotune-no-cudagraphs")
                        if compile_decode else model.forward_cached)
@@ -69,7 +70,7 @@ class KVGenerator:
 
     @torch.inference_mode()
     def _decode_step(self):
-        logits = self.decode(self.token, self.cache, self.lengths)
+        logits = self.decode(self.token, self.cache, self.lengths, self.previous_token)
         self.token.copy_(self._sample(logits))
 
     @torch.inference_mode()
@@ -86,7 +87,7 @@ class KVGenerator:
                 prompt = torch.zeros((self.batch_size, self.prefill_chunk_size),
                                      device=self.token.device, dtype=torch.long)
                 self.lengths.zero_()
-                self.decode(prompt, self.cache, self.lengths)
+                self.decode(prompt, self.cache, self.lengths, self.previous_token)
             for _ in range(3):
                 self.lengths.zero_()
                 self._decode_step()
@@ -123,7 +124,7 @@ class KVGenerator:
             # stay eager to avoid a new compilation for every prompt length.
             forward = (self.decode if chunk.shape[1] == self.prefill_chunk_size
                        else self.model.forward_cached)
-            logits = forward(chunk, self.cache, self.lengths)
+            logits = forward(chunk, self.cache, self.lengths, self.previous_token)
         self.token.copy_(self._sample(logits))
         output = torch.empty((self.batch_size, max_new_tokens),
                              device=self.token.device, dtype=torch.long)

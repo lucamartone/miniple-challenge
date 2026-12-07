@@ -35,6 +35,8 @@ class MiniPLEConfig:
     n_layers: int = 18
     d_model: int = 640
     d_ff: int = 3_072
+    bigram_buckets: int = 0
+    bigram_dim: int = 128
 
     n_heads: int = 8
     n_kv_heads: int = 2
@@ -84,6 +86,8 @@ class MiniPLEConfig:
                      "ple_dim", "ce_chunk_size"):
             if getattr(self, name) <= 0:
                 raise ValueError(f"{name} must be positive")
+        if type(self.bigram_buckets) is not int or self.bigram_buckets < 0 or self.bigram_dim <= 0:
+            raise ValueError("Invalid bigram dimensions")
         if self.n_heads * self.head_dim > self.d_model:
             raise ValueError("attention inner width must not exceed d_model in this repo")
         if self.n_heads % self.n_kv_heads != 0:
@@ -305,6 +309,10 @@ class MiniPLE(nn.Module):
             ]
         )
         self.final_norm = nn.RMSNorm(cfg.d_model, eps=cfg.rms_eps)
+        if cfg.bigram_buckets:
+            self.bigram_embedding = nn.Embedding(cfg.bigram_buckets, cfg.bigram_dim)
+            self.bigram_proj = nn.Linear(cfg.bigram_dim, cfg.d_model, bias=False)
+            self.bigram_gate = nn.Linear(cfg.d_model, 1)
 
         # Shared local-causal mask for the portable SDPA fallback only.
         idx = torch.arange(cfg.max_seq_len)
@@ -358,7 +366,21 @@ class MiniPLE(nn.Module):
         )
         return (static + contextual) * (1.0 / math.sqrt(2.0))
 
-    def _decoder(self, input_ids: torch.Tensor, kv_cache=None, cache_lengths=None) -> torch.Tensor:
+    def _bigram_update(self, input_ids, token_emb, previous_token=None, cache_lengths=None):
+        # A pair uses only the current token and its immediate causal predecessor.
+        first = torch.zeros_like(input_ids[:, :1]) if previous_token is None else previous_token
+        previous = torch.cat((first, input_ids[:, :-1]), dim=1)
+        # Mix both token IDs into a bounded learned hash table.
+        key = previous * 73856093 + input_ids * 19349663
+        key = (key ^ (key >> 16)) % self.cfg.bigram_buckets
+        features = self.bigram_proj(self.bigram_embedding(key).to(token_emb.dtype))
+        gate = torch.sigmoid(self.bigram_gate(token_emb))
+        valid_first = torch.zeros_like(first, dtype=torch.bool) if cache_lengths is None else (cache_lengths[:, None] > 0)
+        valid = torch.cat((valid_first, torch.ones_like(input_ids[:, 1:], dtype=torch.bool)), dim=1)
+        return (features * gate * valid.unsqueeze(-1)).to(token_emb.dtype)
+
+    def _decoder(self, input_ids: torch.Tensor, kv_cache=None, cache_lengths=None,
+                 previous_token=None) -> torch.Tensor:
         _, t = input_ids.shape
         if t > self.cfg.max_seq_len:
             raise ValueError(
@@ -367,6 +389,10 @@ class MiniPLE(nn.Module):
 
         token_emb = self._cast_embedding_activation(self.token_embedding(input_ids))
         x = token_emb * math.sqrt(self.cfg.d_model)
+        if self.cfg.bigram_buckets:
+            if kv_cache is not None and (previous_token is None or cache_lengths is None):
+                raise ValueError("Bigram cached decoding requires previous_token and cache_lengths")
+            x = x + self._bigram_update(input_ids, token_emb, previous_token, cache_lengths)
         # Split once so backward assembles layer gradients together.
         layer_ples = self._build_ple(input_ids, token_emb).unbind(dim=2)
         mask = self.local_mask[:t, :t]
@@ -380,15 +406,18 @@ class MiniPLE(nn.Module):
 
         hidden = self.final_norm(x).to(x.dtype)
         if cache_lengths is not None:
+            if self.cfg.bigram_buckets:
+                previous_token.copy_(input_ids[:, -1:])
             cache_lengths.add_(t)
         return hidden
 
-    def forward_cached(self, input_ids: torch.Tensor, kv_cache, cache_lengths) -> torch.Tensor:
+    def forward_cached(self, input_ids: torch.Tensor, kv_cache, cache_lengths,
+                       previous_token=None) -> torch.Tensor:
         """Append tokens to the inference cache and project only the final position.
 
         Use inference.KVGenerator to allocate caches and enforce context bounds.
         """
-        hidden = self._decoder(input_ids, kv_cache, cache_lengths)
+        hidden = self._decoder(input_ids, kv_cache, cache_lengths, previous_token)
         return F.linear(hidden[:, -1], self.token_embedding.weight)
 
     @staticmethod
