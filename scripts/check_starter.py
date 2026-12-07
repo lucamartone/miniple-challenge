@@ -112,6 +112,13 @@ def main():
                        check=True, capture_output=True, text=True)
         resumed = json.loads(log.read_text().splitlines()[-1])
         assert resumed[-2:] == ["--resume", str(checkpoint)]
+        subprocess.run([*command, "--mlp-pilot"], env=env, check=True, capture_output=True)
+        pilot = json.loads(log.read_text().splitlines()[-1])
+        candidate_dir = "runs/mlp3584"
+        pilot_expected = train.copy()
+        pilot_expected[pilot_expected.index("--out-dir") + 1] = candidate_dir
+        assert pilot == [*pilot_expected, "--mlp-pilot"]
+        assert (root / candidate_dir / "status").read_text().strip() == "pilot_complete"
         data = root / "data/ultrafineweb_3b"
         data.mkdir(parents=True)
         metadata = data / "metadata.json"

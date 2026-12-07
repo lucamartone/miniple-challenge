@@ -3,7 +3,13 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 python_bin="${PYTHON:-$PWD/.venv/bin/python}"
-out_dir="${OUT_DIR:-runs/baseline_3b}"
+default_out=runs/baseline_3b
+finish_status=complete
+if [[ $# == 1 && "$1" == --mlp-pilot ]]; then
+  default_out=runs/mlp3584
+  finish_status=pilot_complete
+fi
+out_dir="${OUT_DIR:-$default_out}"
 data_dir="${DATA_DIR:-data/ultrafineweb_3b}"
 gpu_id="${GPU_ID:-0}"
 stage1_tokens="${STAGE1_TOKENS:-2100000000}"
@@ -18,7 +24,7 @@ mkdir -p "$out_dir"
 exec 9>"$out_dir/job.lock"
 flock -n 9 || { echo "A job already owns $out_dir" >&2; exit 1; }
 resume=0
-if (( $# > 0 )); then
+if (( $# > 0 )) && [[ "$finish_status" != pilot_complete ]]; then
   if (( $# == 2 )) && [[ "$1" == --resume ]]; then
     resume=1
     [[ -f "$2" ]] || { echo "Checkpoint not found: $2" >&2; exit 1; }
@@ -26,7 +32,7 @@ if (( $# > 0 )); then
     resume=1
     [[ -f "${1#--resume=}" ]] || { echo "Checkpoint not found: ${1#--resume=}" >&2; exit 1; }
   else
-    echo "Usage: GPU_ID=0 OUT_DIR=runs/my_run bash scripts/train.sh [--resume CHECKPOINT]" >&2
+    echo "Usage: GPU_ID=0 OUT_DIR=runs/my_run bash scripts/train.sh [--mlp-pilot | --resume CHECKPOINT]" >&2
     exit 2
   fi
 fi
@@ -58,6 +64,11 @@ while [[ -n "$(nvidia-smi -i "$gpu_id" --query-compute-apps=pid --format=csv,noh
   echo "$(date -Is) Waiting for GPU $gpu_id" >>"$out_dir/job.log"
   sleep 60
 done
+if [[ -n "${STOP_AT_STEP:-}" ]]; then
+  (( resume )) || { echo "STOP_AT_STEP requires --resume" >&2; exit 2; }
+  set -- "$@" --stop-at-step "$STOP_AT_STEP"
+  finish_status=pilot_complete
+fi
 printf '%s\n' training >"$out_dir/status"
 "$python_bin" -u train.py --data-dir "$data_dir" --out-dir "$out_dir" \
   --stage1-tokens "$stage1_tokens" --decay-tokens "$decay_tokens" \
@@ -69,4 +80,4 @@ printf '%s\n' training >"$out_dir/status"
   --compile --compile-mode max-autotune-no-cudagraphs \
   --log-interval 10 --eval-interval 250 --eval-sequences 128 --save-interval 1000 --seed 1337 \
   "$@" 2>&1 | tee -a "$out_dir/train.log"
-printf '%s\n' complete >"$out_dir/status"
+printf '%s\n' "$finish_status" >"$out_dir/status"

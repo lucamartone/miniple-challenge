@@ -90,8 +90,6 @@ class MemmapTokenLoader:
         )
         self.pos += batch_size * self.seq_len
 
-        # The packed stream lets us form B independent T-token rows without a
-        # Python loop: y is simply x shifted by one token in the flat stream.
         chunk_cpu = torch.from_numpy(chunk)
         if self.device.type == "cuda":
             chunk_cpu = chunk_cpu.pin_memory()
@@ -152,6 +150,10 @@ def parse_args():
     p.add_argument("--validate-data-only", action="store_true",
                    help="Validate prepared data on CPU and exit without initializing training")
 
+    p.add_argument("--stop-at-step", type=int, default=None,
+                   help="Save and stop at this absolute optimizer step")
+    p.add_argument("--mlp-pilot", action="store_true",
+                   help="Train a fresh 3584-wide MLP through update 1000 and save latest.pt")
     p.add_argument("--stage1-tokens", type=int, default=2_100_000_000)
     p.add_argument("--decay-tokens", type=int, default=900_000_000)
     p.add_argument("--mix-start-tokens", type=int, default=1_500_000_000,
@@ -504,8 +506,9 @@ def main():
 
     prepared_files = meta.get("files", {})
     ckpt = None
+    if args.mlp_pilot and args.resume is not None:
+        raise ValueError("Resume the MLP checkpoint without --mlp-pilot")
     if args.resume is not None:
-        # Check optimizer format before constructing the model.
         ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
         if ckpt.get("optimizer", {}).get("muon_version") != 1:
             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
@@ -514,6 +517,8 @@ def main():
             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
     else:
         cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
+        if args.mlp_pilot:
+            cfg.d_ff = 3584
     cfg.attn_backend = args.attn
     cfg.loss_backend = args.loss_backend
     cfg.gradient_checkpointing = args.grad_checkpointing
@@ -777,6 +782,12 @@ def main():
                 args={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 model_config=asdict(cfg), schedule=schedule)
 
+    pilot_steps = 1000 if args.mlp_pilot else args.stop_at_step
+    if args.stop_at_step is not None and not (start_step < args.stop_at_step < total_steps):
+        raise ValueError("Stop step must be after the checkpoint and before schedule end")
+    if args.mlp_pilot and total_steps <= pilot_steps:
+        raise ValueError("The full training schedule must extend beyond the pilot")
+
     for step in range(start_step, total_steps):
         lr_stage = "stable" if step < stage1_steps else "decay"
         if step < mix_start_steps:
@@ -908,7 +919,6 @@ def main():
             )
             print(f"saved data-mixture branch checkpoint: {branch_path}")
 
-        # Save the learning-rate cooldown point once.
         if step + 1 == stage1_steps:
             branch_path = args.out_dir / "stage1_end.pt"
             save_checkpoint(
@@ -923,12 +933,18 @@ def main():
             )
             print(f"saved common stage-1 branch checkpoint: {branch_path}")
 
-        if args.save_interval > 0 and (step + 1) % args.save_interval == 0:
+        pilot_done = step + 1 == pilot_steps
+        if pilot_done or (args.save_interval > 0 and (step + 1) % args.save_interval == 0):
             latest = args.out_dir / "latest.pt"
             states = all_loader_states(
                 stage1_loader, decay_l3_loader, decay_l2_loader, val_loader, sampled_builder
             )
             save_checkpoint(latest, raw_model, optimizer, step, states, args, schedule, scaler)
+            if pilot_done:
+                log_metrics(args.out_dir, "pilot_complete", step=step + 1,
+                            tokens=(step + 1) * tokens_per_step, checkpoint=str(latest))
+                print(f"Pilot complete after {step + 1} updates. Saved {latest}")
+                return
 
     states = all_loader_states(stage1_loader, decay_l3_loader, decay_l2_loader, val_loader, sampled_builder)
     final_path = args.out_dir / "final_l3_mix.pt"
