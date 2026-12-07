@@ -11,6 +11,11 @@ if [[ $# == 1 && "$1" == --mlp-pilot ]]; then
 fi
 out_dir="${OUT_DIR:-$default_out}"
 data_dir="${DATA_DIR:-data/ultrafineweb_3b}"
+variant="${MODEL_VARIANT:-}"
+if [[ -n "$variant" ]]; then
+  [[ "$variant" == "depth-width" && $# == 0 && -n "${OUT_DIR:-}" ]] || { echo "MODEL_VARIANT requires depth-width, explicit OUT_DIR and a fresh run" >&2; exit 2; }
+  [[ -f "$data_dir/metadata.json" ]] || { echo "Existing matched corpus required" >&2; exit 2; }
+fi
 gpu_id="${GPU_ID:-0}"
 stage1_tokens="${STAGE1_TOKENS:-2100000000}"
 decay_tokens="${DECAY_TOKENS:-900000000}"
@@ -65,9 +70,12 @@ while [[ -n "$(nvidia-smi -i "$gpu_id" --query-compute-apps=pid --format=csv,noh
   sleep 60
 done
 if [[ -n "${STOP_AT_STEP:-}" ]]; then
-  (( resume )) || { echo "STOP_AT_STEP requires --resume" >&2; exit 2; }
+  if (( ! resume )) && [[ -z "$variant" ]]; then echo "STOP_AT_STEP requires --resume or MODEL_VARIANT" >&2; exit 2; fi
   set -- "$@" --stop-at-step "$STOP_AT_STEP"
   finish_status=pilot_complete
+fi
+if [[ -n "$variant" ]]; then
+  set -- "$@" --experiment-architecture "$variant"
 fi
 printf '%s\n' training >"$out_dir/status"
 "$python_bin" -u train.py --data-dir "$data_dir" --out-dir "$out_dir" \
