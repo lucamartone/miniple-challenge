@@ -103,6 +103,10 @@ class MuonAdamW(torch.optim.Optimizer):
         ]
         super().__init__(groups, {})
         self._init_adamw()
+        if compile_ns:
+            torch._dynamo.config.recompile_limit = max(
+                torch._dynamo.config.recompile_limit, 32
+            )
         self._update_bucket = (
             torch.compile(update_bucket, fullgraph=True, dynamic=False)
             if compile_ns else update_bucket
