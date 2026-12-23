@@ -23,4 +23,6 @@ Final evaluation with `scripts/evaluate_loss.py` (full vocabulary, 128x2048 froz
 
 Checkpoint `final_l3_mix.pt` SHA256: 1144c56e7adac27dca043f16c2fb1fb84ea1c68fb40fac4d4e198562ccd69f58 (not committed).
 
+Run evidence in `run/`: `run_config.json` (arguments, model config and schedule from the start event of `metrics.jsonl`), `metrics.jsonl`, `train.log`, `prepare.log`, `status`, `validation_frozen.json`/`.log`, `evaluation.json`/`.log`, `hardware.txt`, `environment.txt`, `data_sha256_check.txt` and `SHA256SUMS`. Checkpoints are not committed.
+
 Single seed and public development set. Benchmark differences from the baseline are within one standard error. The gain grows with FFN width but is not a parameter-matched comparison: it supports added capacity, not an FFN-specific effect.
