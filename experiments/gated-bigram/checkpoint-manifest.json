@@ -1,0 +1,9 @@
+{
+  "present": true,
+  "path": "checkpoints/optional/gated-bigram/final_l3_mix.pt",
+  "bytes": 1527475983,
+  "sha256": "3e67c3e8f9017f91392a7018885d33ae708ae44dff27a70e62c8d8e95e41c2bd",
+  "hash_status": "observed verified in submission and immutable archive",
+  "present_in_light_zip": false,
+  "required_for_selected_model": false
+}

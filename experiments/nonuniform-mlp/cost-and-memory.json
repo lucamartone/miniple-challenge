@@ -1,0 +1,10 @@
+{
+  "rate_usd_per_hour": 0.196,
+  "rate_provenance": "Explicit user confirmation on 8 December 2026; provider invoice not verified",
+  "pilot_seconds": 1274.776964019984,
+  "full_seconds": 71194.93747515895,
+  "training_window_hours": 20.13047623310526,
+  "estimated_training_window_usd": 3.945573341688631,
+  "allocated_peak_gib": 20.80389976501465,
+  "reserved_peak_gib": 22.98046875
+}

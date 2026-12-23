@@ -1,0 +1,385 @@
+{
+  "entries": [
+    {
+      "experiment": "baseline",
+      "phase": "training",
+      "start_step": 0,
+      "start_time_unix": 1795173435.5663893,
+      "seed": 1337,
+      "configuration": "experiments/baseline/config.json",
+      "source_reference": "ab78ea34b49edc000e8dc05128857ce6b036c721",
+      "completed_updates": 18310,
+      "scheduled_token_exposures": 2999910400,
+      "status": "complete",
+      "metrics_line": 1,
+      "recorded_window_seconds": 38089.25274634361,
+      "gpu_hours_measured": null,
+      "end_step": 18310,
+      "terminal_time_unix": 1795211524.8191357
+    },
+    {
+      "experiment": "baseline",
+      "phase": "independent_validation",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/baseline/validation.json"
+    },
+    {
+      "experiment": "baseline",
+      "phase": "benchmark",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/baseline/benchmarks/evaluation.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "training",
+      "start_step": 0,
+      "start_time_unix": 1796160344.5529454,
+      "seed": 1337,
+      "configuration": "experiments/mlp3584/config.json",
+      "source_reference": "439ac6c90db8cd4b9ab82326606cd1efd9b1c2b7",
+      "completed_updates": 1000,
+      "scheduled_token_exposures": 163840000,
+      "status": "pilot_complete",
+      "metrics_line": 1,
+      "recorded_window_seconds": 4699.6690311431885,
+      "gpu_hours_measured": null,
+      "end_step": 1000,
+      "terminal_time_unix": 1796165044.2219765,
+      "reconstruction": {
+        "recorded_window_seconds": 4699.6690311431885,
+        "gpu_hour_proxy_lower": 1.3054636197619969,
+        "gpu_hour_proxy_upper": 1.3054636197619969,
+        "scope": "One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+      },
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "training",
+      "start_step": 1000,
+      "start_time_unix": 1796301441.3374364,
+      "seed": 1337,
+      "configuration": "experiments/mlp3584/config.json",
+      "source_reference": "439ac6c90db8cd4b9ab82326606cd1efd9b1c2b7",
+      "completed_updates": 0,
+      "scheduled_token_exposures": 0,
+      "status": "failed_before_first_completed_update",
+      "metrics_line": 108,
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "reconstruction": {
+        "recorded_window_seconds": null,
+        "gpu_hour_proxy_lower": 0.0012554343541463216,
+        "gpu_hour_proxy_upper": 0.11500665187835693,
+        "scope": "One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+      },
+      "error": "attn_backend='flash' requested but flash-attn is not installed",
+      "failed_first_microbatch_read_positions_inferred": 40960,
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "training",
+      "start_step": 1000,
+      "start_time_unix": 1796301855.3613832,
+      "seed": 1337,
+      "configuration": "experiments/mlp3584/config.json",
+      "source_reference": "439ac6c90db8cd4b9ab82326606cd1efd9b1c2b7",
+      "completed_updates": 1000,
+      "scheduled_token_exposures": 163840000,
+      "status": "pilot_complete",
+      "metrics_line": 109,
+      "recorded_window_seconds": 3456.978749513626,
+      "gpu_hours_measured": null,
+      "end_step": 2000,
+      "terminal_time_unix": 1796305312.3401327,
+      "reconstruction": {
+        "recorded_window_seconds": 3456.978749513626,
+        "gpu_hour_proxy_lower": 0.9602718748648962,
+        "gpu_hour_proxy_upper": 0.9602718748648962,
+        "scope": "One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+      },
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "training",
+      "start_step": 2000,
+      "start_time_unix": 1796306517.1661844,
+      "seed": 1337,
+      "configuration": "experiments/mlp3584/config.json",
+      "source_reference": "439ac6c90db8cd4b9ab82326606cd1efd9b1c2b7",
+      "completed_updates": 16310,
+      "scheduled_token_exposures": 2672230400,
+      "status": "complete",
+      "metrics_line": 216,
+      "recorded_window_seconds": 54919.86099886894,
+      "gpu_hours_measured": null,
+      "end_step": 18310,
+      "terminal_time_unix": 1796361437.0271833,
+      "reconstruction": {
+        "recorded_window_seconds": 54919.86099886894,
+        "gpu_hour_proxy_lower": 15.255516944130262,
+        "gpu_hour_proxy_upper": 15.255516944130262,
+        "scope": "One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+      },
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "independent_validation",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/mlp3584/validation.json",
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "mlp3584",
+      "phase": "benchmark",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/mlp3584/benchmarks/evaluation.json",
+      "original_evidence_recovery": "provenance/mlp3584/recovered-evidence/comparison-with-reconstruction.json"
+    },
+    {
+      "experiment": "gated-bigram",
+      "phase": "training",
+      "start_step": 0,
+      "start_time_unix": 1796643397.894302,
+      "seed": 1337,
+      "configuration": "experiments/gated-bigram/config.json",
+      "source_reference": "bed47877c85d74cb1c1f74e76f6af8f222fb498d",
+      "completed_updates": 250,
+      "scheduled_token_exposures": 40960000,
+      "status": "pilot_complete",
+      "metrics_line": 1,
+      "recorded_window_seconds": 1238.375740289688,
+      "gpu_hours_measured": null,
+      "end_step": 250,
+      "terminal_time_unix": 1796644636.2700422
+    },
+    {
+      "experiment": "gated-bigram",
+      "phase": "training",
+      "start_step": 250,
+      "start_time_unix": 1796649316.2945323,
+      "seed": 1337,
+      "configuration": "experiments/gated-bigram/config.json",
+      "source_reference": "bed47877c85d74cb1c1f74e76f6af8f222fb498d",
+      "completed_updates": 18060,
+      "scheduled_token_exposures": 2958950400,
+      "status": "complete",
+      "metrics_line": 30,
+      "recorded_window_seconds": 77068.85055589676,
+      "gpu_hours_measured": null,
+      "end_step": 18310,
+      "terminal_time_unix": 1796726385.1450882
+    },
+    {
+      "experiment": "gated-bigram",
+      "phase": "independent_validation",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/gated-bigram/validation.json"
+    },
+    {
+      "experiment": "gated-bigram",
+      "phase": "benchmark",
+      "status": "completed",
+      "recorded_window_seconds": null,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/gated-bigram/benchmarks/evaluation.json"
+    },
+    {
+      "experiment": "gated-bigram",
+      "phase": "failed_pilot",
+      "status": "failed",
+      "completed_updates": 0,
+      "retained_updates": 0,
+      "start_step": 0,
+      "start_time_unix": 1796642362.2155244,
+      "recorded_window_seconds": null,
+      "upper_envelope_until_next_start_seconds": 1035.6787774562836,
+      "gpu_hours_measured": null,
+      "prepared_gradient_batch_tokens_inferred": 163840,
+      "partial_optimizer_update_possible": true,
+      "source_commit": null,
+      "evidence": "experiments/gated-bigram/failed-01/train.log",
+      "note": "One full gradient batch inferred from trace entering optimizer.step on first update. Do not equate no completed update with zero compute or proven zero partial weight updates. Failed initialization is separate from retained exact-budget final trajectory."
+    },
+    {
+      "experiment": "baseline",
+      "phase": "failed_preparation",
+      "status": "failed",
+      "recorded_window_seconds": 6299.1897986589465,
+      "gpu_hours_measured": null,
+      "training_started": false,
+      "error": "OSError122home-directoryquotaexceededwhilecreatingHuggingFaceL3cache",
+      "evidence": "experiments/baseline/failed-preparation-01/prepare.log"
+    },
+    {
+      "experiment": "baseline",
+      "phase": "successful_preparation",
+      "status": "complete",
+      "recorded_window_seconds": 8114.575557958102,
+      "gpu_hours_measured": null,
+      "evidence": "experiments/baseline/evidence/timing.json"
+    },
+    {
+      "experiment": "nonuniform-mlp",
+      "phase": "pilot",
+      "status": "complete",
+      "start_step": 0,
+      "end_step": 250,
+      "completed_updates": 250,
+      "scheduled_token_exposures": 40960000,
+      "recorded_window_seconds": 1274.776964019984,
+      "estimated_cost_usd": 0.06940452359664358,
+      "rate": {
+        "rate_usd_per_hour": 0.196,
+        "provenance": "Explicit user confirmation on 8 December 2026",
+        "provider_invoice_verified": false,
+        "scope": "GPU-time estimate, excluding idle allocation, storage and transfer"
+      },
+      "evidence": "provenance/nonuniform-mlp/pilot-timing.json"
+    },
+    {
+      "experiment": "nonuniform-mlp",
+      "phase": "full_continuation",
+      "status": "complete",
+      "start_step": 250,
+      "end_step": 18310,
+      "completed_updates": 18060,
+      "scheduled_token_exposures": 2958950400,
+      "recorded_window_seconds": 71194.93747515895,
+      "estimated_cost_usd": 3.8761688180919873,
+      "rate": {
+        "rate_usd_per_hour": 0.196,
+        "provenance": "Explicit user confirmation on 8 December 2026",
+        "provider_invoice_verified": false,
+        "scope": "GPU-time estimate, excluding idle allocation, storage and transfer"
+      },
+      "evidence": "provenance/nonuniform-mlp/full-training/attempt-01/timing.json"
+    },
+    {
+      "experiment": "nonuniform-mlp",
+      "phase": "diagnostics_and_resume_checks",
+      "status": "preserved",
+      "training_failure_count_observed": 0,
+      "intentional_stop_resume_count": 1,
+      "additional_optimizer_updates_in_resume_check": 0,
+      "evidence": "provenance/nonuniform-mlp/checkpoint-verify*.log and full-training/attempt-01/gpu-resume-precheck.json",
+      "limitations": "Early diagnostic assertions failed and were corrected; they are not failed training runs. CPU optimizer roundtrip differences were resolved by an exact CUDA roundtrip. Unmeasured diagnostic/idle cost is not assigned zero."
+    },
+    {
+      "experiment": "nonuniform-mlp",
+      "phase": "final_evaluation",
+      "status": "complete",
+      "recorded_seconds": 797.174885192886,
+      "estimated_usd": 0.043401743749390466,
+      "stages": {
+        "checkpoint-check-timing.json": {
+          "command": [
+            "/workspace/miniple-dev/.venv/bin/python",
+            "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/verify.py"
+          ],
+          "exit_code": 0,
+          "seconds": 8.584986633970402,
+          "rate": 0.196,
+          "estimated_usd": 0.0004674049632010671
+        },
+        "validation-timing.json": {
+          "command": [
+            "/workspace/miniple-dev/.venv/bin/python",
+            "scripts/evaluate_loss.py",
+            "--checkpoint",
+            "runs/nonuniform-mlp/final_l3_mix.pt",
+            "--batch-size",
+            "20",
+            "--device",
+            "cuda",
+            "--dtype",
+            "bf16",
+            "--out",
+            "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/validation.json"
+          ],
+          "exit_code": 0,
+          "seconds": 14.72584512096364,
+          "rate": 0.196,
+          "estimated_usd": 0.0008017405560569993
+        },
+        "benchmarks-timing.json": {
+          "command": [
+            "/workspace/miniple-dev/.venv-eval/bin/python",
+            "scripts/evaluate.py",
+            "--checkpoint",
+            "runs/nonuniform-mlp/final_l3_mix.pt",
+            "--data-dir",
+            "baselines/validation",
+            "--batch-size",
+            "4",
+            "--out",
+            "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/evaluation.json"
+          ],
+          "exit_code": 0,
+          "seconds": 773.864053437952,
+          "rate": 0.196,
+          "estimated_usd": 0.0421325985599643
+        }
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "experiment": "baseline",
+      "successful_recorded_training_window_seconds": 38089.25274634361,
+      "successful_recorded_training_window_hours": 10.580347985095448,
+      "all_attempts_gpu_hours": null,
+      "monetary_cost": null,
+      "role": "supplied historical control",
+      "note": "Recorded wall windows; failed/setup/preparation/independent evaluation cost not fully captured. No summed total GPU bill claimed."
+    },
+    {
+      "experiment": "mlp3584",
+      "successful_recorded_training_window_seconds": 63076.50877952576,
+      "successful_recorded_training_window_hours": 17.521252438757156,
+      "all_attempts_gpu_hours": null,
+      "monetary_cost": null,
+      "role": "candidate",
+      "note": "Recorded wall windows; failed/setup/preparation/independent evaluation cost not fully captured. No summed total GPU bill claimed."
+    },
+    {
+      "experiment": "gated-bigram",
+      "successful_recorded_training_window_seconds": 78307.22629618645,
+      "successful_recorded_training_window_hours": 21.752007304496235,
+      "all_attempts_gpu_hours": null,
+      "monetary_cost": null,
+      "role": "candidate",
+      "note": "Recorded wall windows; failed/setup/preparation/independent evaluation cost not fully captured. No summed total GPU bill claimed."
+    },
+    {
+      "experiment": "nonuniform-mlp",
+      "rate_usd_per_hour": 0.196,
+      "rate_provenance": "Explicit user confirmation,8 December2026",
+      "pilot_seconds": 1274.776964019984,
+      "full_seconds": 71194.93747515895,
+      "training_window_hours": 20.13047623310526,
+      "estimated_training_window_usd": 3.945573341688631,
+      "allocated_peak_gib": 20.80389976501465,
+      "reserved_peak_gib": 22.98046875,
+      "final_evaluation_seconds": 797.174885192886,
+      "estimated_final_evaluation_usd": 0.043401743749390466,
+      "scope": "Recorded launcher windows only, including setup/compilation/checkpointing. Excludes idle allocation, storage, transfer and unmeasured diagnostics."
+    }
+  ],
+  "mlp_known_window_proxy": 17.636259090635512,
+  "total_all_attempts_gpu_hours": null,
+  "coverage": "Original instance 63878174 inventoried on 8 December 2026. Original logs match archive: four starts, three successful segments and one failed resume. Live package/hardware snapshots are distinct from historical measurements."
+}

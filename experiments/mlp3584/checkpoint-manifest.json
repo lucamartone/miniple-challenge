@@ -1,0 +1,9 @@
+{
+  "present": true,
+  "path": "checkpoints/required/mlp3584/final_l3_mix.pt",
+  "bytes": 1501645703,
+  "sha256": "a78c2488ee57da9da17b527e92b0c09a7d05cd6b8cf87a7c3e25bfc62debfe40",
+  "hash_status": "observed verified in submission and immutable archive",
+  "present_in_light_zip": false,
+  "required_for_selected_model": true
+}

@@ -1,0 +1,19 @@
+{
+  "source": "experiments/mlp3328/branch-summary.md",
+  "attempts": [
+    {
+      "status": "interrupted_rental_credit",
+      "hours": null,
+      "tokens": null
+    },
+    {
+      "status": "complete_reported",
+      "updates": 18310,
+      "scheduled_tokens": 2999910400,
+      "trainer_hours": 11.28,
+      "peak_allocated_gib": 20.05
+    }
+  ],
+  "all_attempts_gpu_hours": null,
+  "usd_cost": null
+}

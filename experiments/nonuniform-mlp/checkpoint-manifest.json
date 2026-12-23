@@ -1,0 +1,9 @@
+{
+  "present": true,
+  "path": "checkpoints/optional/nonuniform-mlp/final_l3_mix.pt",
+  "bytes": 1501645831,
+  "sha256": "d80c18e8e86c432b6e6ac6c15aee897529f5cf0ee2e725909cd058735ab4fa98",
+  "verification": "Whole-file local SHA256 matches the expected and remote checkpoint hash",
+  "present_in_light_zip": false,
+  "required_for_selected_model": false
+}

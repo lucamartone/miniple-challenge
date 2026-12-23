@@ -1,0 +1,9 @@
+{
+  "present": false,
+  "path": null,
+  "bytes": 1407273863,
+  "sha256": "c548e59d86edd069cdfb2e1a7d30740590106d27a99b0970d33f93fef440905a",
+  "hash_status": "official expected hash only; checkpoint absent from immutable archive; no claim of local verification",
+  "required_for_candidate_track_a": false,
+  "official_reference": "https://github.com/spindro/miniple-challenge/releases/tag/v1.1.0"
+}

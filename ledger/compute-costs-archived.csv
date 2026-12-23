@@ -1,0 +1,134 @@
+experiment,phase,metric,value,unit,evidence_status,scope,source,notes
+baseline,retained_training_trajectory,logged_interval_throughput_median,83230.74298908372,tokens/s,derived,,experiments/baseline/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+baseline,retained_training_trajectory,logged_interval_throughput_arithmetic_mean,80654.83885217144,tokens/s,derived,,experiments/baseline/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+baseline,retained_training_trajectory,logged_interval_throughput_minimum,513.7693324048184,tokens/s,derived,,experiments/baseline/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+baseline,retained_training_trajectory,logged_interval_throughput_maximum,85303.22683010297,tokens/s,derived,,experiments/baseline/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+baseline,retained_training_trajectory,logged_throughput_observations,1832,observations,derived,,experiments/baseline/metrics.jsonl,
+baseline,retained_training_trajectory,highest_observed_allocated_memory,19.25,GiB,measured,,experiments/baseline/result.json#/timing/peak_allocated_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+baseline,retained_training_trajectory,highest_observed_reserved_memory,,GiB,unavailable,,experiments/baseline/result.json#/timing/peak_reserved_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+baseline,all_attempts,complete_measured_gpu_busy_time,,GPU-hours,unavailable,,ledger/experimental-ledger.json,No complete CUDA-busy-time measurement is archived.
+baseline,all_attempts,complete_billed_cost,,USD,unavailable,,ledger/experimental-ledger.json,"Invoice, idle allocation, complete failure/setup/storage/transfer costs are unavailable; not zero."
+mlp3584,retained_training_trajectory,logged_interval_throughput_median,49316.55183799684,tokens/s,derived,,experiments/mlp3584/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+mlp3584,retained_training_trajectory,logged_interval_throughput_arithmetic_mean,48478.00962516163,tokens/s,derived,,experiments/mlp3584/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+mlp3584,retained_training_trajectory,logged_interval_throughput_minimum,475.56538183547843,tokens/s,derived,,experiments/mlp3584/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+mlp3584,retained_training_trajectory,logged_interval_throughput_maximum,73660.10698943246,tokens/s,derived,,experiments/mlp3584/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+mlp3584,retained_training_trajectory,logged_throughput_observations,1834,observations,derived,,experiments/mlp3584/metrics.jsonl,
+mlp3584,retained_training_trajectory,highest_observed_allocated_memory,21.1,GiB,measured,,experiments/mlp3584/result.json#/timing/peak_allocated_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+mlp3584,retained_training_trajectory,highest_observed_reserved_memory,,GiB,unavailable,,experiments/mlp3584/result.json#/timing/peak_reserved_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+mlp3584,all_attempts,complete_measured_gpu_busy_time,,GPU-hours,unavailable,,ledger/experimental-ledger.json,No complete CUDA-busy-time measurement is archived.
+mlp3584,all_attempts,complete_billed_cost,,USD,unavailable,,ledger/experimental-ledger.json,"Invoice, idle allocation, complete failure/setup/storage/transfer costs are unavailable; not zero."
+gated-bigram,retained_training_trajectory,logged_interval_throughput_median,38447.81643677652,tokens/s,derived,,experiments/gated-bigram/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+gated-bigram,retained_training_trajectory,logged_interval_throughput_arithmetic_mean,38533.51109676481,tokens/s,derived,,experiments/gated-bigram/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+gated-bigram,retained_training_trajectory,logged_interval_throughput_minimum,1722.4019094601497,tokens/s,derived,,experiments/gated-bigram/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+gated-bigram,retained_training_trajectory,logged_interval_throughput_maximum,44479.96314539671,tokens/s,derived,,experiments/gated-bigram/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+gated-bigram,retained_training_trajectory,logged_throughput_observations,1833,observations,derived,,experiments/gated-bigram/metrics.jsonl,
+gated-bigram,retained_training_trajectory,highest_observed_allocated_memory,21,GiB,measured,,experiments/gated-bigram/result.json#/timing/peak_allocated_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+gated-bigram,retained_training_trajectory,highest_observed_reserved_memory,,GiB,unavailable,,experiments/gated-bigram/result.json#/timing/peak_reserved_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+gated-bigram,all_attempts,complete_measured_gpu_busy_time,,GPU-hours,unavailable,,ledger/experimental-ledger.json,No complete CUDA-busy-time measurement is archived.
+gated-bigram,all_attempts,complete_billed_cost,,USD,unavailable,,ledger/experimental-ledger.json,"Invoice, idle allocation, complete failure/setup/storage/transfer costs are unavailable; not zero."
+nonuniform-mlp,retained_training_trajectory,logged_interval_throughput_median,41948.04872743263,tokens/s,derived,,experiments/nonuniform-mlp/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+nonuniform-mlp,retained_training_trajectory,logged_interval_throughput_arithmetic_mean,41802.07710202278,tokens/s,derived,,experiments/nonuniform-mlp/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+nonuniform-mlp,retained_training_trajectory,logged_interval_throughput_minimum,699.6381892472303,tokens/s,derived,,experiments/nonuniform-mlp/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+nonuniform-mlp,retained_training_trajectory,logged_interval_throughput_maximum,46502.16761701893,tokens/s,derived,,experiments/nonuniform-mlp/metrics.jsonl,"Summary of logged interval rates, including startup intervals. Not a matched speed benchmark."
+nonuniform-mlp,retained_training_trajectory,logged_throughput_observations,1833,observations,derived,,experiments/nonuniform-mlp/metrics.jsonl,
+nonuniform-mlp,retained_training_trajectory,highest_observed_allocated_memory,20.80389976501465,GiB,measured,,experiments/nonuniform-mlp/result.json#/timing/peak_allocated_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+nonuniform-mlp,retained_training_trajectory,highest_observed_reserved_memory,22.98046875,GiB,measured,,experiments/nonuniform-mlp/result.json#/timing/peak_reserved_gib,Historical allocated observations may be rounded and do not establish lifetime peaks. Nonuniform includes instrumented pilot/continuation peaks.
+nonuniform-mlp,all_attempts,complete_measured_gpu_busy_time,,GPU-hours,unavailable,,ledger/experimental-ledger.json,No complete CUDA-busy-time measurement is archived.
+nonuniform-mlp,all_attempts,complete_billed_cost,,USD,unavailable,,ledger/experimental-ledger.json,"Invoice, idle allocation, complete failure/setup/storage/transfer costs are unavailable; not zero."
+baseline,training:entry_0,recorded_window_seconds,38089.25274634361,seconds,measured,complete,ledger/experimental-ledger.json#/entries/0,
+baseline,training:entry_0,gpu_hours_measured,,GPU-hours,unavailable,complete,ledger/experimental-ledger.json#/entries/0,
+baseline,training:entry_0,completed_updates,18310,updates,recorded,complete,ledger/experimental-ledger.json#/entries/0,
+baseline,training:entry_0,scheduled_token_exposures,2999910400,tokens,recorded,complete,ledger/experimental-ledger.json#/entries/0,
+baseline,independent_validation:entry_1,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/1,
+baseline,independent_validation:entry_1,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/1,
+baseline,benchmark:entry_2,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/2,
+baseline,benchmark:entry_2,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/2,
+mlp3584,training:entry_3,recorded_window_seconds,4699.6690311431885,seconds,measured,pilot_complete,ledger/experimental-ledger.json#/entries/3,
+mlp3584,training:entry_3,gpu_hours_measured,,GPU-hours,unavailable,pilot_complete,ledger/experimental-ledger.json#/entries/3,
+mlp3584,training:entry_3,completed_updates,1000,updates,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/3,
+mlp3584,training:entry_3,scheduled_token_exposures,163840000,tokens,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/3,
+mlp3584,training:entry_3,gpu_hour_proxy_lower,1.3054636197619969,GPU-hours,estimated,pilot_complete,ledger/experimental-ledger.json#/entries/3,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_3,gpu_hour_proxy_upper,1.3054636197619969,GPU-hours,estimated,pilot_complete,ledger/experimental-ledger.json#/entries/3,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_4,recorded_window_seconds,,seconds,unavailable,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,
+mlp3584,training:entry_4,gpu_hours_measured,,GPU-hours,unavailable,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,
+mlp3584,training:entry_4,completed_updates,0,updates,recorded,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,
+mlp3584,training:entry_4,scheduled_token_exposures,0,tokens,recorded,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,
+mlp3584,training:entry_4,gpu_hour_proxy_lower,0.0012554343541463216,GPU-hours,estimated,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_4,gpu_hour_proxy_upper,0.11500665187835693,GPU-hours,estimated,failed_before_first_completed_update,ledger/experimental-ledger.json#/entries/4,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_5,recorded_window_seconds,3456.978749513626,seconds,measured,pilot_complete,ledger/experimental-ledger.json#/entries/5,
+mlp3584,training:entry_5,gpu_hours_measured,,GPU-hours,unavailable,pilot_complete,ledger/experimental-ledger.json#/entries/5,
+mlp3584,training:entry_5,completed_updates,1000,updates,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/5,
+mlp3584,training:entry_5,scheduled_token_exposures,163840000,tokens,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/5,
+mlp3584,training:entry_5,gpu_hour_proxy_lower,0.9602718748648962,GPU-hours,estimated,pilot_complete,ledger/experimental-ledger.json#/entries/5,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_5,gpu_hour_proxy_upper,0.9602718748648962,GPU-hours,estimated,pilot_complete,ledger/experimental-ledger.json#/entries/5,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_6,recorded_window_seconds,54919.86099886894,seconds,measured,complete,ledger/experimental-ledger.json#/entries/6,
+mlp3584,training:entry_6,gpu_hours_measured,,GPU-hours,unavailable,complete,ledger/experimental-ledger.json#/entries/6,
+mlp3584,training:entry_6,completed_updates,16310,updates,recorded,complete,ledger/experimental-ledger.json#/entries/6,
+mlp3584,training:entry_6,scheduled_token_exposures,2672230400,tokens,recorded,complete,ledger/experimental-ledger.json#/entries/6,
+mlp3584,training:entry_6,gpu_hour_proxy_lower,15.255516944130262,GPU-hours,estimated,complete,ledger/experimental-ledger.json#/entries/6,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,training:entry_6,gpu_hour_proxy_upper,15.255516944130262,GPU-hours,estimated,complete,ledger/experimental-ledger.json#/entries/6,"One visible CUDA device; wall time of recorded window, not hardware busy-time or complete billed allocation."
+mlp3584,independent_validation:entry_7,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/7,
+mlp3584,independent_validation:entry_7,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/7,
+mlp3584,benchmark:entry_8,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/8,
+mlp3584,benchmark:entry_8,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/8,
+gated-bigram,training:entry_9,recorded_window_seconds,1238.375740289688,seconds,measured,pilot_complete,ledger/experimental-ledger.json#/entries/9,
+gated-bigram,training:entry_9,gpu_hours_measured,,GPU-hours,unavailable,pilot_complete,ledger/experimental-ledger.json#/entries/9,
+gated-bigram,training:entry_9,completed_updates,250,updates,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/9,
+gated-bigram,training:entry_9,scheduled_token_exposures,40960000,tokens,recorded,pilot_complete,ledger/experimental-ledger.json#/entries/9,
+gated-bigram,training:entry_10,recorded_window_seconds,77068.85055589676,seconds,measured,complete,ledger/experimental-ledger.json#/entries/10,
+gated-bigram,training:entry_10,gpu_hours_measured,,GPU-hours,unavailable,complete,ledger/experimental-ledger.json#/entries/10,
+gated-bigram,training:entry_10,completed_updates,18060,updates,recorded,complete,ledger/experimental-ledger.json#/entries/10,
+gated-bigram,training:entry_10,scheduled_token_exposures,2958950400,tokens,recorded,complete,ledger/experimental-ledger.json#/entries/10,
+gated-bigram,independent_validation:entry_11,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/11,
+gated-bigram,independent_validation:entry_11,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/11,
+gated-bigram,benchmark:entry_12,recorded_window_seconds,,seconds,unavailable,completed,ledger/experimental-ledger.json#/entries/12,
+gated-bigram,benchmark:entry_12,gpu_hours_measured,,GPU-hours,unavailable,completed,ledger/experimental-ledger.json#/entries/12,
+gated-bigram,failed_pilot:entry_13,recorded_window_seconds,,seconds,unavailable,failed,ledger/experimental-ledger.json#/entries/13,
+gated-bigram,failed_pilot:entry_13,gpu_hours_measured,,GPU-hours,unavailable,failed,ledger/experimental-ledger.json#/entries/13,
+gated-bigram,failed_pilot:entry_13,completed_updates,0,updates,recorded,failed,ledger/experimental-ledger.json#/entries/13,
+baseline,failed_preparation:entry_14,recorded_window_seconds,6299.1897986589465,seconds,measured,failed,ledger/experimental-ledger.json#/entries/14,
+baseline,failed_preparation:entry_14,gpu_hours_measured,,GPU-hours,unavailable,failed,ledger/experimental-ledger.json#/entries/14,
+baseline,successful_preparation:entry_15,recorded_window_seconds,8114.575557958102,seconds,measured,complete,ledger/experimental-ledger.json#/entries/15,
+baseline,successful_preparation:entry_15,gpu_hours_measured,,GPU-hours,unavailable,complete,ledger/experimental-ledger.json#/entries/15,
+nonuniform-mlp,pilot:entry_16,recorded_window_seconds,1274.776964019984,seconds,measured,complete,ledger/experimental-ledger.json#/entries/16,
+nonuniform-mlp,pilot:entry_16,estimated_cost_usd,0.06940452359664358,USD,estimated,complete,ledger/experimental-ledger.json#/entries/16,
+nonuniform-mlp,pilot:entry_16,completed_updates,250,updates,recorded,complete,ledger/experimental-ledger.json#/entries/16,
+nonuniform-mlp,pilot:entry_16,scheduled_token_exposures,40960000,tokens,recorded,complete,ledger/experimental-ledger.json#/entries/16,
+nonuniform-mlp,pilot:entry_16,rental_rate,0.196,USD/hour,recorded,,ledger/experimental-ledger.json#/entries/16,Explicit user confirmation on 8 December 2026
+nonuniform-mlp,full_continuation:entry_17,recorded_window_seconds,71194.93747515895,seconds,measured,complete,ledger/experimental-ledger.json#/entries/17,
+nonuniform-mlp,full_continuation:entry_17,estimated_cost_usd,3.8761688180919873,USD,estimated,complete,ledger/experimental-ledger.json#/entries/17,
+nonuniform-mlp,full_continuation:entry_17,completed_updates,18060,updates,recorded,complete,ledger/experimental-ledger.json#/entries/17,
+nonuniform-mlp,full_continuation:entry_17,scheduled_token_exposures,2958950400,tokens,recorded,complete,ledger/experimental-ledger.json#/entries/17,
+nonuniform-mlp,full_continuation:entry_17,rental_rate,0.196,USD/hour,recorded,,ledger/experimental-ledger.json#/entries/17,Explicit user confirmation on 8 December 2026
+nonuniform-mlp,final_evaluation:entry_19,recorded_seconds,797.174885192886,seconds,measured,complete,ledger/experimental-ledger.json#/entries/19,
+nonuniform-mlp,final_evaluation:entry_19,estimated_usd,0.043401743749390466,USD,estimated,complete,ledger/experimental-ledger.json#/entries/19,
+baseline,successful_trainer_recorded_windows,total_recorded_window,38089.25274634361,seconds,derived,,ledger/experimental-ledger.json#/summaries/0,Different timer boundaries across experiments; not GPU busy time or billed allocation.
+baseline,successful_trainer_recorded_windows,single_visible_gpu_wall_time_proxy,10.580347985095448,GPU-hours,estimated,,ledger/experimental-ledger.json#/summaries/0,"Wall duration on one visible GPU, not hardware utilization time."
+baseline,successful_trainer_recorded_windows,scheduled_tokens_per_recorded_window_second,78760.02241309333,tokens/s,derived,,ledger/experimental-ledger.json#/summaries/0,End-to-end ratio using this row's recorded timer scope; not comparable as a matched systems experiment.
+baseline,successful_trainer_recorded_windows,estimated_training_window_cost,,USD,unavailable,,ledger/experimental-ledger.json#/summaries/0,Only Nonuniform has an explicitly confirmed rental rate; never apply it retroactively to other models.
+mlp3584,successful_trainer_recorded_windows,total_recorded_window,63076.50877952576,seconds,derived,,ledger/experimental-ledger.json#/summaries/1,Different timer boundaries across experiments; not GPU busy time or billed allocation.
+mlp3584,successful_trainer_recorded_windows,single_visible_gpu_wall_time_proxy,17.521252438757156,GPU-hours,estimated,,ledger/experimental-ledger.json#/summaries/1,"Wall duration on one visible GPU, not hardware utilization time."
+mlp3584,successful_trainer_recorded_windows,scheduled_tokens_per_recorded_window_second,47559.86750131853,tokens/s,derived,,ledger/experimental-ledger.json#/summaries/1,End-to-end ratio using this row's recorded timer scope; not comparable as a matched systems experiment.
+mlp3584,successful_trainer_recorded_windows,estimated_training_window_cost,,USD,unavailable,,ledger/experimental-ledger.json#/summaries/1,Only Nonuniform has an explicitly confirmed rental rate; never apply it retroactively to other models.
+gated-bigram,successful_trainer_recorded_windows,total_recorded_window,78307.22629618645,seconds,derived,,ledger/experimental-ledger.json#/summaries/2,Different timer boundaries across experiments; not GPU busy time or billed allocation.
+gated-bigram,successful_trainer_recorded_windows,single_visible_gpu_wall_time_proxy,21.752007304496235,GPU-hours,estimated,,ledger/experimental-ledger.json#/summaries/2,"Wall duration on one visible GPU, not hardware utilization time."
+gated-bigram,successful_trainer_recorded_windows,scheduled_tokens_per_recorded_window_second,38309.49635035273,tokens/s,derived,,ledger/experimental-ledger.json#/summaries/2,End-to-end ratio using this row's recorded timer scope; not comparable as a matched systems experiment.
+gated-bigram,successful_trainer_recorded_windows,estimated_training_window_cost,,USD,unavailable,,ledger/experimental-ledger.json#/summaries/2,Only Nonuniform has an explicitly confirmed rental rate; never apply it retroactively to other models.
+nonuniform-mlp,successful_launcher_windows,total_recorded_window,72469.71443917893,seconds,derived,,ledger/experimental-ledger.json#/summaries/3,Different timer boundaries across experiments; not GPU busy time or billed allocation.
+nonuniform-mlp,successful_launcher_windows,single_visible_gpu_wall_time_proxy,20.13047623310526,GPU-hours,estimated,,ledger/experimental-ledger.json#/summaries/3,"Wall duration on one visible GPU, not hardware utilization time."
+nonuniform-mlp,successful_launcher_windows,scheduled_tokens_per_recorded_window_second,41395.36664681783,tokens/s,derived,,ledger/experimental-ledger.json#/summaries/3,End-to-end ratio using this row's recorded timer scope; not comparable as a matched systems experiment.
+nonuniform-mlp,successful_launcher_windows,estimated_training_window_cost,3.945573341688631,USD,estimated,,ledger/experimental-ledger.json#/summaries/3,Only Nonuniform has an explicitly confirmed rental rate; never apply it retroactively to other models.
+nonuniform-mlp,final_evaluation,estimated_cost,0.043401743749390466,USD,estimated,,ledger/experimental-ledger.json#/summaries/3,"Separate from training; checkpoint check, independent CE and four-task suite."
+nonuniform-mlp,final_evaluation,recorded_window,797.174885192886,seconds,measured,,ledger/experimental-ledger.json#/summaries/3,
+baseline,official_timing_record,training_launcher_wall_seconds,38103.960063593,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,preparation_wall_seconds,8114.575557958102,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,prior_preparation_wall_seconds,6299.1897986589465,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,total_preparation_wall_seconds,14413.765356617048,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,not_before_wait_seconds,0.00001630210317671299,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,gpu_queue_before_training_seconds,58151.25238262792,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+baseline,official_timing_record,metric_training_wall_seconds,38089.25274634361,seconds,measured,,experiments/baseline/evidence/timing.json,"Preparation, queue and launcher windows are distinct and overlap other summaries; do not sum them indiscriminately."
+nonuniform-mlp,pilot,instrumented_allocated_peak_bytes,22246362624,bytes,derived,,provenance/nonuniform-mlp/cuda-memory-peaks.jsonl,Maximum of archived instrumented CUDA allocator peaks for this phase.
+nonuniform-mlp,pilot,instrumented_reserved_peak_bytes,24519901184,bytes,derived,,provenance/nonuniform-mlp/cuda-memory-peaks.jsonl,Maximum of archived instrumented CUDA allocator peaks for this phase.
+nonuniform-mlp,full_continuation,instrumented_allocated_peak_bytes,22338017280,bytes,derived,,provenance/nonuniform-mlp/full-training/attempt-01/cuda-memory-peaks.jsonl,Maximum of archived instrumented CUDA allocator peaks for this phase.
+nonuniform-mlp,full_continuation,instrumented_reserved_peak_bytes,24675090432,bytes,derived,,provenance/nonuniform-mlp/full-training/attempt-01/cuda-memory-peaks.jsonl,Maximum of archived instrumented CUDA allocator peaks for this phase.
+mlp3584,historical_known_window_proxy,conservative_known_window_proxy,17.636259090635512,GPU-hours,estimated,,ledger/experimental-ledger.json#/mlp_known_window_proxy,"Archived conservative proxy, not complete measured GPU billing."

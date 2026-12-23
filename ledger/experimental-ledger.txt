@@ -1,0 +1,98 @@
+COMBINED EXPERIMENT LEDGER — archive plus original-instance recovery
+
+baseline | training | complete | steps 0–18310 | completed updates 18310 | recorded seconds 38089.25274634361
+baseline | independent_validation | completed | steps —–— | completed updates — | recorded seconds unknown
+baseline | benchmark | completed | steps —–— | completed updates — | recorded seconds unknown
+mlp3584 | training | pilot_complete | steps 0–1000 | completed updates 1000 | recorded seconds 4699.6690311431885
+mlp3584 | training | failed_before_first_completed_update | steps 1000–— | completed updates 0 | recorded seconds unknown
+mlp3584 | training | pilot_complete | steps 1000–2000 | completed updates 1000 | recorded seconds 3456.978749513626
+mlp3584 | training | complete | steps 2000–18310 | completed updates 16310 | recorded seconds 54919.86099886894
+mlp3584 | independent_validation | completed | steps —–— | completed updates — | recorded seconds unknown
+mlp3584 | benchmark | completed | steps —–— | completed updates — | recorded seconds unknown
+gated-bigram | training | pilot_complete | steps 0–250 | completed updates 250 | recorded seconds 1238.375740289688
+gated-bigram | training | complete | steps 250–18310 | completed updates 18060 | recorded seconds 77068.85055589676
+gated-bigram | independent_validation | completed | steps —–— | completed updates — | recorded seconds unknown
+gated-bigram | benchmark | completed | steps —–— | completed updates — | recorded seconds unknown
+gated-bigram | failed_pilot | failed | steps 0–— | completed updates 0 | recorded seconds unknown
+baseline | failed_preparation | failed | steps —–— | completed updates — | recorded seconds 6299.1897986589465
+baseline | successful_preparation | complete | steps —–— | completed updates — | recorded seconds 8114.575557958102
+
+Total GPU-hours and monetary cost: unknown. Recorded windows, failed attempts and limitations are retained in experimental-ledger.json.
+
+8 December 2026: original 63878174 logs verified byte-identical; four starts confirmed. Six data SHA256 checks pass. Live hardware, historical package snapshots and intermediate-checkpoint metadata recovered. Exact total GPU cost remains unknown.
+
+NONUNIFORM MLP — final evaluation, 9 December 2026
+{
+  "training_cost": {
+    "pilot_seconds": 1274.776964019984,
+    "full_continuation_seconds": 71194.93747515895,
+    "total_seconds": 72469.71443917893,
+    "total_hours": 20.13047623310526,
+    "rate_usd_per_hour": 0.196,
+    "estimated_usd": 3.945573341688631,
+    "rate_provenance": "Explicit user confirmation on 8 December 2026; no provider invoice verified",
+    "scope": "Recorded launcher windows only, including setup/compilation/checkpointing. Excludes idle allocation, storage, transfer and unmeasured diagnostics."
+  },
+  "final_evaluation_cost": {
+    "recorded_seconds": 797.174885192886,
+    "estimated_usd": 0.043401743749390466,
+    "stages": {
+      "checkpoint-check-timing.json": {
+        "command": [
+          "/workspace/miniple-dev/.venv/bin/python",
+          "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/verify.py"
+        ],
+        "exit_code": 0,
+        "seconds": 8.584986633970402,
+        "rate": 0.196,
+        "estimated_usd": 0.0004674049632010671
+      },
+      "validation-timing.json": {
+        "command": [
+          "/workspace/miniple-dev/.venv/bin/python",
+          "scripts/evaluate_loss.py",
+          "--checkpoint",
+          "runs/nonuniform-mlp/final_l3_mix.pt",
+          "--batch-size",
+          "20",
+          "--device",
+          "cuda",
+          "--dtype",
+          "bf16",
+          "--out",
+          "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/validation.json"
+        ],
+        "exit_code": 0,
+        "seconds": 14.72584512096364,
+        "rate": 0.196,
+        "estimated_usd": 0.0008017405560569993
+      },
+      "benchmarks-timing.json": {
+        "command": [
+          "/workspace/miniple-dev/.venv-eval/bin/python",
+          "scripts/evaluate.py",
+          "--checkpoint",
+          "runs/nonuniform-mlp/final_l3_mix.pt",
+          "--data-dir",
+          "baselines/validation",
+          "--batch-size",
+          "4",
+          "--out",
+          "/workspace/miniple-dev/runs/nonuniform-mlp/evidence/final-evaluation/evaluation.json"
+        ],
+        "exit_code": 0,
+        "seconds": 773.864053437952,
+        "rate": 0.196,
+        "estimated_usd": 0.0421325985599643
+      }
+    }
+  },
+  "memory": {
+    "allocated_peak_bytes": 22338017280,
+    "reserved_peak_bytes": 24675090432,
+    "allocated_peak_gib": 20.80389976501465,
+    "reserved_peak_gib": 22.98046875,
+    "scope": "Maximum instrumented peaks across pilot and continuation"
+  }
+}
+One intentional stop/resume at step 250; no failed training run observed. Checkpoint diagnostic failures are retained and are separate from optimization work.

@@ -1,0 +1,13 @@
+{
+  "architecture": {
+    "d_ff": 3328,
+    "baseline_d_ff": 3072
+  },
+  "seed": 1337,
+  "updates": 18310,
+  "tokens": 2999910400,
+  "parameters": 152394256,
+  "command": "OUT_DIR=runs/mlp3328_3b bash scripts/train.sh",
+  "source": "experiments/mlp3328/branch-summary.md",
+  "effective_config_verified": false
+}
