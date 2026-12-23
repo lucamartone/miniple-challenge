@@ -21,7 +21,7 @@ Model names link to the experiment records. CE and perplexity (PPL) are lower wh
 
 MLP3584 gained 1.17 percentage points on HellaSwag and lost 1.85 on ARC-Easy relative to the baseline. Its lower CE did not translate into gains on every task.
 
-**Evidence for MLP3328.** The [experiment summary](experiments/mlp3328/branch-summary.md) reports rounded final scores. The raw training log, intermediate evaluations and benchmark JSON were unavailable for this release. The chart shows only its reported endpoint. The other four rows have validation and benchmark JSON in [experiments](experiments/).
+**Intermediate width.** MLP3328 beat the baseline at all 74 validation steps. Its CE fell between the baseline and MLP3584 at 72 steps and below both at steps 500 and 750. It recovered 42.3% of the final CE reduction with half the added width. See the [validation data](figures/validation.csv) and [raw evaluations](experiments/).
 
 ![Full-vocabulary validation CE by scheduled tokens](figures/validation_ce_vs_tokens.png)
 
@@ -32,7 +32,7 @@ The root training files retain the starter implementation. Use the linked revisi
 | Source | Change from the baseline |
 |---|---|
 | [Baseline ufficiale](https://github.com/spindro/miniple-challenge/tree/v1.1.0) | Official control with FFN width 3,072 across 18 layers |
-| [MLP3328](https://github.com/lucamartone/miniple-challenge/tree/cd878a4c924ef2c1c2bcbc9c59af143e47cfba68) | Uniform width 3,328 (+256 per layer) |
+| [MLP3328](https://github.com/lucamartone/miniple-challenge/tree/964ae77b51d8b819277e690ca2c582b37aafb40b) | Uniform width 3,328 (+256 per layer) |
 | [MLP3584](https://github.com/lucamartone/miniple-challenge/tree/439ac6c90db8cd4b9ab82326606cd1efd9b1c2b7) | Uniform width 3,584 (+512 per layer) |
 | [Gated Bigram](https://github.com/lucamartone/miniple-challenge/tree/bed47877c85d74cb1c1f74e76f6af8f222fb498d) | MLP3584 plus a gated lookup over consecutive token pairs |
 | [Nonuniform MLP](https://github.com/lucamartone/miniple-challenge/tree/70a5bd5b46636b14258c905418df6c9c5f8c3401) | Widths 3,072, 3,584 and 4,096 in successive groups of six layers |

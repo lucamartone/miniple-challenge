@@ -8,6 +8,6 @@
   "tokens": 2999910400,
   "parameters": 152394256,
   "command": "OUT_DIR=runs/mlp3328_3b bash scripts/train.sh",
-  "source": "experiments/mlp3328/branch-summary.md",
-  "effective_config_verified": false
+  "source": "experiments/mlp3328/config.json",
+  "effective_config_verified": true
 }

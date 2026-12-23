@@ -35,8 +35,7 @@ for axis in axes:
         final = next(r for r in validation if r['model'] == model and r['source'] != 'trainer')
         if rows:
             axis.plot(tokens(rows), [float(r['ce_nats']) for r in rows], color=colors[model], label=label)
-        axis.scatter(tokens([final]), [float(final['ce_nats'])], color=colors[model], marker='D' if rows else 'x',
-                     zorder=5, label=None if rows else 'MLP3328 (branch summary)')
+        axis.scatter(tokens([final]), [float(final['ce_nats'])], color=colors[model], marker='D', zorder=5)
     boundaries(axis)
     axis.axhline(3.0082439556717873, color='0.25', linestyle='--', linewidth=1, label='Baseline target')
     axis.set_ylabel('Full-vocabulary CE (nats)')
@@ -55,8 +54,6 @@ for axis, (model, label) in zip(axes, models.items()):
         axis.plot(tokens(rows), [float(r['loss']) for r in rows], color=color, linewidth=.9)
     boundaries(axis)
     axis.set(xlim=(0, 3.03), title=label)
-    if model == 'mlp3328':
-        axis.text(.5, .5, 'Raw training\nmetrics unavailable', ha='center', va='center', transform=axis.transAxes)
 axes[0].set_ylabel('Training loss')
 figure.legend([Line2D([0], [0], color=c) for c in objectives.values()],
               ['Sampled P=10,240', 'Sampled P=14,336', 'Full softmax'],
@@ -69,8 +66,7 @@ figure, axis = plt.subplots(figsize=(11, 4.8), layout='constrained')
 for index, (model, label) in enumerate(models.items()):
     rows = [r for r in benchmarks if r['model'] == model]
     axis.bar([j + (index - 2) * .16 for j in range(4)], [float(r['percent']) for r in rows],
-             width=.15, label=label if model != 'mlp3328' else 'MLP3328 (branch summary)',
-             color=colors[model], hatch='//' if model == 'mlp3328' else None)
+             width=.15, label=label, color=colors[model])
 axis.set_xticks(range(4), ['HellaSwag\nacc_norm', 'PIQA\nacc', 'ARC-Easy\nacc', 'ARC-Challenge\nacc_norm'])
 axis.set(ylabel='Accuracy (%)', ylim=(0, 75), title='Zero-shot benchmark suite')
 axis.legend(fontsize=8)

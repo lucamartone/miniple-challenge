@@ -11,7 +11,7 @@ python3 -m venv .plot-env
 .plot-env/bin/python tools/plot_results.py
 ```
 
-The check verifies file hashes and compares CE, perplexity and all four task scores against raw evaluations where available. MLP3328 has only a reported endpoint. The checkpoint manifests describe separate storage. Paths in original logs, hardware records and result metadata refer to the training or archival environment and may not exist in this clone.
+The check verifies file hashes and compares CE, perplexity and all four task scores against raw evaluations for all five models. It also checks the 74 matched validation steps. The checkpoint manifests describe separate storage. Paths in original logs, hardware records and result metadata refer to the training or archival environment and may not exist in this clone.
 
 ## Evaluate MLP3584 on CUDA
 
@@ -54,7 +54,7 @@ Choose one command in the matching worktree. The MLP3584 and Gated Bigram script
 
 - MLP3584: `bash "$PROJECT/experiments/mlp3584/reconstructed-commands.sh"`
 - Gated Bigram: `bash "$PROJECT/experiments/gated-bigram/reconstructed-commands.sh"`
-- MLP3328: `DATA_DIR="$PREPARED_DATA" OUT_DIR=runs/mlp3328_3b bash scripts/train.sh` (reported settings).
+- MLP3328: `DATA_DIR="$PREPARED_DATA" OUT_DIR=runs/mlp3328_3b bash scripts/train.sh` ([run configuration](experiments/mlp3328/config.json)).
 - Nonuniform: `MODEL_VARIANT=nonuniform-mlp DATA_DIR="$PREPARED_DATA" OUT_DIR=runs/nonuniform-mlp bash scripts/train.sh` starts a fresh run. The recorded experiment resumed after a 250-step pilot. See [configuration](experiments/nonuniform-mlp/config.json).
 
 The baseline uses the course control. Training schedules count targets and do not establish unique exposure across restarts. The [ledger](ledger/) separates failed attempts and partial cost estimates. Different hosts and incomplete timing records preclude a speed ranking.

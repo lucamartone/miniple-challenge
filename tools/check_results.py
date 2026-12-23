@@ -19,9 +19,6 @@ if len(rows) != len(models):
     raise ValueError('Expected five model rows')
 for model, row in zip(models, rows):
     folder = root / 'experiments' / model
-    if model == 'mlp3328':
-        print(model, 'summary only, no raw evaluation')
-        continue
     val = json.loads((folder / 'validation.json').read_text())
     bench = json.loads((folder / 'benchmarks/evaluation.json').read_text())
     if not bench['zero_shot'] or bench['limit'] is not None:
@@ -34,3 +31,23 @@ for model, row in zip(models, rows):
         if not isclose(measured, float(reported), rel_tol=1e-10):
             raise ValueError((model, measured, reported))
     print(model, 'OK')
+
+with (root / 'figures/validation.csv').open(newline='') as stream:
+    validation = list(csv.DictReader(stream))
+curves = {}
+for model in models:
+    records = (root / 'logs' / model / 'metrics.jsonl').read_text().splitlines()
+    curve = {(x['step'], x['tokens']): x['loss'] for x in map(json.loads, records)
+             if x['event'] == 'validation'}
+    plotted = {(int(x['update']), int(x['scheduled_tokens'])): float(x['ce_nats'])
+               for x in validation if x['model'] == model and x['source'] == 'trainer'}
+    if curve != plotted or len(curve) != 74 or curve.keys() != curves.get('baseline', curve).keys():
+        raise ValueError(f'Validation curve mismatch for {model}')
+    curves[model] = curve
+
+mid = curves['mlp3328']
+wins = sum(loss < curves['baseline'][k] for k, loss in mid.items())
+between = sum(curves['mlp3584'][k] < loss < curves['baseline'][k] for k, loss in mid.items())
+if (wins, between) != (74, 72):
+    raise ValueError('MLP3328 validation comparison changed')
+print('MLP3328 beats baseline at 74/74 steps and falls between the controls at 72/74.')

@@ -2,6 +2,6 @@
   "present": false,
   "path": null,
   "sha256": "1144c56e7adac27dca043f16c2fb1fb84ea1c68fb40fac4d4e198562ccd69f58",
-  "hash_status": "declared in GitHub summary; local bytes unavailable",
+  "hash_status": "SHA256SUMS agrees with validation.json. Weights not included or independently rehashed.",
   "required_for_selected_model": false
 }

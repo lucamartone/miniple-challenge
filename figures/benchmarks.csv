@@ -3,10 +3,10 @@ baseline,hellaswag,"acc_norm,none",32.603067118103965,archived_raw
 baseline,piqa,"acc,none",64.8531011969532,archived_raw
 baseline,arc_easy,"acc,none",54.629629629629626,archived_raw
 baseline,arc_challenge,"acc_norm,none",26.36518771331058,archived_raw
-mlp3328,hellaswag,"acc_norm,none",32.85,branch_summary_rounded
-mlp3328,piqa,"acc,none",64.04,branch_summary_rounded
-mlp3328,arc_easy,"acc,none",53.58,branch_summary_rounded
-mlp3328,arc_challenge,"acc_norm,none",26.02,branch_summary_rounded
+mlp3328,hellaswag,"acc_norm,none",32.85202150965943,archived_raw
+mlp3328,piqa,"acc,none",64.03699673558215,archived_raw
+mlp3328,arc_easy,"acc,none",53.57744107744108,archived_raw
+mlp3328,arc_challenge,"acc_norm,none",26.023890784982935,archived_raw
 mlp3584,hellaswag,"acc_norm,none",33.76817367058355,archived_raw
 mlp3584,piqa,"acc,none",65.01632208922742,archived_raw
 mlp3584,arc_easy,"acc,none",52.77777777777778,archived_raw
